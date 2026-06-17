@@ -3,7 +3,8 @@
     background-color:#fe424d ;
     color : #ffffff;
     border-radius: 25px;
-    padding: 0 1rem 0 1rem;
+    padding: 0.5rem 1.25rem;
+    border: none;
   }
   .btn-search:hover{
     background-color:#fe424d ;
@@ -17,8 +18,14 @@
 
   .search-input{
     border-radius: 25px;
-    padding: 0.5rem 3rem 0.5rem 3rem;
+    padding: 0.5rem 1rem;
     font-size: 1rem;
+  }
+  
+  @media (min-width: 768px) {
+    .search-input {
+      padding: 0.5rem 3rem;
+    }
   }
 </style>
 
@@ -29,16 +36,16 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
+      <div class="navbar-nav my-2 my-md-0">
         <a class="nav-link" href="/listings">Explore</a>
       </div>
-      <div class="navbar-nav ms-auto">
+      <div class="navbar-nav ms-auto my-2 my-md-0">
         <form class="d-flex" role="search">
           <input class="form-control me-2 search-input" type="search" placeholder="Search Destination"/>
-          <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+          <button class="btn btn-search d-flex align-items-center" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
         </form>
       </div>
-      <div class="navbar-nav ms-auto">
+      <div class="navbar-nav ms-auto my-2 my-md-0">
         <a class="nav-link" href="/listings/new">Airbnb your home</a>
         <% if(!currUser) { %>
         <a class="nav-link" href="/signup"><b>SignUp</b></a>
