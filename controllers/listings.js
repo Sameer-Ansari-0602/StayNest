@@ -52,13 +52,13 @@ module.exports.renderEditForm = async (req, res) => {
 
 module.exports.updateListing = async (req, res) => {
   const { id } = req.params;
-  let listing = await listing.findByIdAndUpdate(id, { ...req.body.listing });
+  let list = await listing.findByIdAndUpdate(id, { ...req.body.listing });
 
   if (typeof req.file != "undefined") {
     let url = req.file.path;
     let filename = req.file.filename;
-    listing.image = { url, filename };
-    await listing.save();
+    list.image = { url, filename };
+    await list.save();
   }
   req.flash("success", "listing Updated");
   res.redirect(`/listings/${id}`);
